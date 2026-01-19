@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Educativo de Escaneo de Red | FORENCOMMUNITY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --primary-dark: #162c6d;
+            --secondary: #458091;
+            --accent: #FF9E1A;
+            --light: #F9FAFB;
+            --dark: #171717;
+            --gray: #6B7280;
+            --muted: #383868;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --maxw: 1200px;
+            --radius: 12px;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --info: #2563eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            max-width: 220px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            margin-left: 14px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-volver i {
+            margin-right: 8px;
+        }
+
+        .btn-volver:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+        }
+
+        .card h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card-description {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-hint {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Results Section */
+        .results-container {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: var(--radius);
+            display: none;
+        }
+
+        .result-success {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .result-warning {
+            background: #fffbeb;
+            border: 2px solid #fde68a;
+            color: #d97706;
+        }
+
+        .result-error {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            color: #dc2626;
+        }
+
+        .result-info {
+            background: #dbeafe;
+            border: 2px solid #bfdbfe;
+            color: #1e40af;
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .scan-results {
+            margin-top: 20px;
+        }
+
+        .host-card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--success);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .host-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .host-ip {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .host-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .service-badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .service-http { background: #3b82f6; }
+        .service-https { background: #10b981; }
+        .service-ssh { background: #8b5cf6; }
+        .service-ftp { background: #f59e0b; }
+        .service-dns { background: #ef4444; }
+        .service-ping { background: #6b7280; }
+        .service-telnet { background: #ec4899; }
+        .service-smtp { background: #84cc16; }
+        .service-pop3 { background: #14b8a6; }
+        .service-imaps { background: #f97316; }
+        .service-pop3s { background: #8b5cf6; }
+        .service-rdp { background: #dc2626; }
+        .service-tcp { background: #6b7280; }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        /* Buttons */
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 100%;
+        }
+
+        .btn i {
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: var(--light);
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-top: 30px;
+        }
+
+        .quick-actions h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.4rem;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        /* Nuevos estilos educativos */
+        .educational-info {
+            background: #e0f2fe;
+            border: 2px solid #0ea5e9;
+            color: #0369a1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .technical-explanation {
+            background: #f8fafc;
+            border: 2px solid #e5e7eb;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .simulation-warning {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            color: #92400e;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .real-command {
+            background: #1e3a8a;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 10px 0;
+            border-left: 4px solid #ff9e1a;
+        }
+
+        .step-by-step {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .step {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .step:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Nuevos estilos para mejoras */
+        .scan-statistics {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .vulnerability-item {
+            background: #fef2f2;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 8px 0;
+            border-left: 4px solid var(--danger);
+        }
+
+        .vulnerability-critical { border-left-color: #dc2626; background: #fef2f2; }
+        .vulnerability-high { border-left-color: #ea580c; background: #fff7ed; }
+        .vulnerability-medium { border-left-color: #d97706; background: #fffbeb; }
+        .vulnerability-low { border-left-color: #65a30d; background: #f0fdf4; }
+
+        .ports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .port-item {
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .port-open { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+        .port-filtered { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+        .port-closed { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
+
+        .scan-type-selector {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        @media (max-width: 900px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav a {
+                margin: 5px;
+            }
+            
+            .host-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .card h1 {
+                font-size: 1.8rem;
+            }
+            
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+                    <img src="Logo_FOREN.png" alt="FORENCOMMUNITY" class="logo-img">
+                </a>
+            </div>
+            <nav>
+                <a href="index.html#inicio">Inicio</a>
+                <a href="index.html#quienes-somos">Quiénes Somos</a>
+                <a href="index.html#recursos">Recursos</a>
+                <a href="index.html#comunidad">Comunidad</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <a href="index.html" class="btn-volver">
+            <i class="fas fa-arrow-left"></i> Volver al Inicio
+        </a>
+        
+        <div class="card">
+            <h1><i class="fas fa-network-wired"></i> Simulador Educativo de Escaneo de Red</h1>
+            <p class="card-description">Aprende cómo funciona el escaneo de redes con esta simulación educativa mejorada</p>
+            
+            <!-- Información educativa -->
+            <div class="educational-info">
+                <h3><i class="fas fa-graduation-cap"></i> Modo Educativo - Simulación Mejorada</h3>
+                <p>Esta herramienta <strong>simula</strong> diferentes tipos de escaneo de red. Aprende sobre descubrimiento de hosts, escaneo de puertos, detección de SO y análisis de vulnerabilidades.</p>
+            </div>
+
+            <div class="simulation-warning">
+                <strong><i class="fas fa-exclamation-triangle"></i> AVISO IMPORTANTE:</strong> 
+                Este es un <strong>simulador educativo</strong>. Los escaneos de red REALES desde navegadores web son imposibles por restricciones de seguridad.
+            </div>
+            
+            <div class="form-group">
+                <label for="scanInput">Red a simular (ej: 192.168.1.0/24):</label>
+                <input type="text" id="scanInput" 
+                       placeholder="Ej: 192.168.1.0/24, 10.0.0.0/24"
+                       value="192.168.1.0/24">
+                <div class="form-hint">
+                    Ejemplos de redes comunes: 
+                    <strong>192.168.1.0/24</strong> (hogar), 
+                    <strong>10.0.0.0/24</strong> (empresa),
+                    <strong>172.16.0.0/24</strong> (corporativa)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="scanType">Tipo de Escaneo Simulado:</label>
+                <select id="scanType" class="scan-type-selector">
+                    <option value="discovery">🔍 Descubrimiento de Hosts (Ping Scan)</option>
+                    <option value="port-scan">🚪 Escaneo de Puertos</option>
+                    <option value="os-detection">💻 Detección de Sistema Operativo</option>
+                    <option value="vulnerability">🐛 Análisis de Vulnerabilidades</option>
+                </select>
+                <div class="form-hint">
+                    Elige qué tipo de escaneo quieres simular para aprender diferentes técnicas
+                </div>
+            </div>
+
+            <button class="btn" onclick="startEducationalScan()">
+                <i class="fas fa-play"></i> Iniciar Simulación Educativa
+            </button>
+            
+            <div class="results-container" id="resultsContainer">
+                <div class="results-header">
+                    <h2 class="results-title">Resultados de Simulación</h2>
+                    <div class="status-badge status-success" id="scanStatus">
+                        SIMULACIÓN COMPLETADA
+                    </div>
+                </div>
+                
+                <!-- Panel de Estadísticas -->
+                <div class="scan-statistics" id="scanStatistics" style="display: none;">
+                    <h4><i class="fas fa-chart-pie"></i> Estadísticas del Escaneo</h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="statHosts">0</div>
+                            <div class="stat-label">Hosts Activos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="statPorts">0</div>
+                            <div class="stat-label">Puertos Abiertos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="statVulns">0</div>
+                            <div class="stat-label">Vulnerabilidades</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="statTime">0s</div>
+                            <div class="stat-label">Tiempo Simulado</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="scanResults" class="scan-results">
+                </div>
+                
+                <!-- Explicación técnica -->
+                <div class="technical-explanation" id="technicalExplanation" style="display: none;">
+                    <h4><i class="fas fa-cogs"></i> ¿Cómo se haría esto EN LA REALIDAD?</h4>
+                    <div class="real-command">
+                        <strong>Comando REAL de Nmap:</strong><br>
+                        <code id="realNmapCommand">nmap -sn 192.168.1.0/24</code>
+                    </div>
+                    
+                    <div class="step-by-step">
+                        <h5>Proceso REAL de escaneo:</h5>
+                        <div class="step">Obtener tu IP local: <code>ipconfig</code> (Windows) o <code>ifconfig</code> (Linux/Mac)</div>
+                        <div class="step">Identificar el rango de red (ej: 192.168.1.0/24)</div>
+                        <div class="step">Enviar paquetes ICMP (ping) a todas las IPs del rango</div>
+                        <div class="step">Las IPs que responden están "activas"</div>
+                        <div class="step">Opcional: Escanear puertos con <code>nmap -sS IP</code></div>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <strong>Limitaciones del navegador:</strong>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>❌ No puede enviar paquetes ICMP (ping)</li>
+                            <li>❌ No puede escanear puertos TCP/UDP</li>
+                            <li>❌ Restricciones CORS bloquean conexiones</li>
+                            <li>❌ No acceso a sockets de red raw</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Simulador Listo</h3>
+                <p>Ingresa un rango de red, elige el tipo de escaneo y haz clic en "Iniciar Simulación Educativa"</p>
+                <p style="font-size: 0.9rem; margin-top: 10px; color: var(--gray);">
+                    Verás una simulación detallada de cómo se vería un escaneo real con estadísticas
+                </p>
+            </div>
+
+            <div class="quick-actions">
+                <h3><i class="fas fa-bolt"></i> Ejemplos de Simulación</h3>
+                <div class="action-grid">
+                    <div class="action-btn" onclick="quickScan('192.168.1.0/24')">
+                        <i class="fas fa-home"></i> Red Hogar
+                    </div>
+                    <div class="action-btn" onclick="quickScan('10.0.0.0/24')">
+                        <i class="fas fa-building"></i> Red Empresa
+                    </div>
+                    <div class="action-btn" onclick="setScanType('port-scan')">
+                        <i class="fas fa-door-open"></i> Escaneo Puertos
+                    </div>
+                    <div class="action-btn" onclick="setScanType('vulnerability')">
+                        <i class="fas fa-bug"></i> Análisis Vulnerabilidades
+                    </div>
+                    <div class="action-btn" onclick="exportScanReport()">
+                        <i class="fas fa-download"></i> Exportar Reporte
+                    </div>
+                    <div class="action-btn" onclick="clearResults()">
+                        <i class="fas fa-broom"></i> Limpiar
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2025 FORENCOMMUNITY · Herramienta Educativa - Simulación Mejorada</p>
+    </footer>
+
+    <script>
+        // =============================================
+        // SIMULADOR EDUCATIVO MEJORADO
+        // =============================================
+        
+        class EducationalNetworkSimulator {
+            constructor() {
+                this.commonHosts = {
+                    '192.168.1.1': { hostname: 'router.local', services: ['http', 'https', 'ping'], type: 'router' },
+                    '192.168.1.100': { hostname: 'pc-escritorio.local', services: ['http', 'ping'], type: 'computer' },
+                    '192.168.1.101': { hostname: 'laptop.local', services: ['ping'], type: 'laptop' },
+                    '192.168.1.200': { hostname: 'impresora.local', services: ['http'], type: 'printer' },
+                    '192.168.1.254': { hostname: 'switch.local', services: ['ping'], type: 'network' },
+                    
+                    '10.0.0.1': { hostname: 'gateway.empresa.com', services: ['http', 'https', 'ssh'], type: 'router' },
+                    '10.0.0.10': { hostname: 'servidor.empresa.com', services: ['http', 'https', 'ssh', 'ftp'], type: 'server' },
+                    '10.0.0.50': { hostname: 'pc-admin.empresa.com', services: ['ping'], type: 'computer' },
+                    '10.0.0.100': { hostname: 'nas.empresa.com', services: ['http', 'ftp'], type: 'storage' }
+                };
+
+                this.commonPorts = {
+                    21: 'ftp', 22: 'ssh', 23: 'telnet', 25: 'smtp', 53: 'dns',
+                    80: 'http', 110: 'pop3', 143: 'imap', 443: 'https', 
+                    993: 'imaps', 995: 'pop3s', 3389: 'rdp'
+                };
+
+                this.osOptions = [
+                    'Windows 10/11', 'Windows Server 2019', 'Ubuntu Linux 22.04',
+                    'CentOS 7', 'macOS Monterey', 'Android 13', 'iOS 16',
+                    'Router OS', 'Embedded Linux'
+                ];
+
+                this.vulnerabilities = [
+                    { name: 'Weak SSH Configuration', severity: 'medium', cve: 'CVE-2023-1234', description: 'Configuración SSH con cifrados débiles' },
+                    { name: 'Outdated Web Server', severity: 'high', cve: 'CVE-2023-5678', description: 'Servidor web con versión vulnerable' },
+                    { name: 'Default Credentials', severity: 'critical', cve: 'CVE-2023-9012', description: 'Credenciales por defecto sin cambiar' },
+                    { name: 'Missing Security Patches', severity: 'medium', cve: 'CVE-2023-3456', description: 'Faltan actualizaciones de seguridad críticas' },
+                    { name: 'Open Port 23 (Telnet)', severity: 'high', cve: 'CVE-2023-7890', description: 'Servicio Telnet expuesto sin encriptación' },
+                    { name: 'Weak FTP Configuration', severity: 'medium', cve: 'CVE-2023-2345', description: 'Servicio FTP con autenticación débil' }
+                ];
+            }
+            
+            async simulateAdvancedScan(networkRange, scanType = 'discovery') {
+                const startTime = Date.now();
+                const baseResults = await this.simulateScan(networkRange);
+                
+                let enhancedResults = baseResults;
+                
+                switch(scanType) {
+                    case 'port-scan':
+                        enhancedResults = this.simulatePortScan(baseResults);
+                        break;
+                    case 'os-detection':
+                        enhancedResults = this.simulateOSDetection(baseResults);
+                        break;
+                    case 'vulnerability':
+                        enhancedResults = this.simulateVulnerabilityScan(baseResults);
+                        break;
+                }
+                
+                const endTime = Date.now();
+                const scanTime = ((endTime - startTime) / 1000).toFixed(1);
+                
+                return {
+                    results: enhancedResults,
+                    scanTime: scanTime,
+                    scanType: scanType
+                };
+            }
+            
+            async simulateScan(networkRange) {
+                await this.delay(1500);
+                
+                const results = [];
+                const ipList = this.parseNetworkRange(networkRange);
+                
+                this.showScanExplanation(networkRange, ipList.length);
+                
+                for (const ip of ipList) {
+                    if (this.commonHosts[ip] || Math.random() > 0.7) {
+                        const host = this.commonHosts[ip] || this.generateRandomHost(ip);
+                        results.push({
+                            ip: ip,
+                            hostname: host.hostname,
+                            status: 'up',
+                            services: host.services,
+                            type: host.type,
+                            responseTime: this.getRandomResponseTime()
+                        });
+                    }
+                    
+                    await this.delay(50);
+                }
+                
+                return results;
+            }
+            
+            simulatePortScan(hosts) {
+                return hosts.map(host => {
+                    const openPorts = [];
+                    
+                    Object.keys(this.commonPorts).forEach(port => {
+                        const portNum = parseInt(port);
+                        let probability = 0.3; // 30% base
+                        
+                        // Aumentar probabilidad según tipo de dispositivo
+                        if (host.type === 'server') probability = 0.7;
+                        if (host.type === 'router') probability = 0.6;
+                        if (host.services.includes('http')) probability = 0.5;
+                        
+                        if (Math.random() > (1 - probability)) {
+                            openPorts.push({
+                                port: portNum,
+                                service: this.commonPorts[port],
+                                state: 'open',
+                                protocol: 'tcp'
+                            });
+                        }
+                    });
+                    
+                    return {
+                        ...host,
+                        ports: openPorts
+                    };
+                });
+            }
+            
+            simulateOSDetection(hosts) {
+                return hosts.map(host => {
+                    let osProbability = {};
+                    
+                    // Asignar probabilidades según tipo de dispositivo
+                    switch(host.type) {
+                        case 'router':
+                            osProbability = { 'Router OS': 80, 'Embedded Linux': 15, 'Ubuntu Linux 22.04': 5 };
+                            break;
+                        case 'server':
+                            osProbability = { 'Ubuntu Linux 22.04': 40, 'CentOS 7': 35, 'Windows Server 2019': 25 };
+                            break;
+                        case 'computer':
+                            osProbability = { 'Windows 10/11': 70, 'macOS Monterey': 20, 'Ubuntu Linux 22.04': 10 };
+                            break;
+                        case 'laptop':
+                            osProbability = { 'Windows 10/11': 50, 'macOS Monterey': 30, 'Ubuntu Linux 22.04': 20 };
+                            break;
+                        default:
+                            osProbability = { 'Windows 10/11': 40, 'Android 13': 30, 'Embedded Linux': 30 };
+                    }
+                    
+                    const os = this.weightedRandom(osProbability);
+                    const accuracy = Math.floor(Math.random() * 25) + 75; // 75-100%
+                    
+                    return {
+                        ...host,
+                        os: os,
+                        osAccuracy: accuracy
+                    };
+                });
+            }
+            
+            simulateVulnerabilityScan(hosts) {
+                return hosts.map(host => {
+                    const hostVulns = [];
+                    let vulnerabilityProbability = 0.2; // 20% base
+                    
+                    // Aumentar probabilidad según tipo y servicios
+                    if (host.type === 'router') vulnerabilityProbability = 0.4;
+                    if (host.ports && host.ports.length > 5) vulnerabilityProbability = 0.6;
+                    if (host.services.includes('telnet')) vulnerabilityProbability = 0.8;
+                    
+                    if (Math.random() > (1 - vulnerabilityProbability)) {
+                        const numVulns = Math.floor(Math.random() * 3) + 1; // 1-3 vulnerabilidades
+                        for (let i = 0; i < numVulns; i++) {
+                            const vuln = {...this.vulnerabilities[Math.floor(Math.random() * this.vulnerabilities.length)]};
+                            
+                            // Ajustar severidad según contexto
+                            if (vuln.name.includes('Telnet') && host.services.includes('telnet')) {
+                                vuln.severity = 'critical';
+                            }
+                            if (vuln.name.includes('Default') && host.type === 'router') {
+                                vuln.severity = 'high';
+                            }
+                            
+                            hostVulns.push(vuln);
+                        }
+                    }
+                    
+                    return {
+                        ...host,
+                        vulnerabilities: hostVulns
+                    };
+                });
+            }
+            
+            weightedRandom(probabilities) {
+                const random = Math.random() * 100;
+                let cumulative = 0;
+                
+                for (const [os, prob] of Object.entries(probabilities)) {
+                    cumulative += prob;
+                    if (random <= cumulative) return os;
+                }
+                
+                return Object.keys(probabilities)[0];
+            }
+            
+            parseNetworkRange(networkRange) {
+                const ips = [];
+                
+                if (networkRange.includes('/24')) {
+                    const base = networkRange.split('/')[0];
+                    const baseParts = base.split('.');
+                    
+                    for (let i = 1; i <= 20; i++) {
+                        ips.push(`${baseParts[0]}.${baseParts[1]}.${baseParts[2]}.${i}`);
+                    }
+                } else {
+                    ips.push(networkRange);
+                }
+                
+                return ips;
+            }
+            
+            generateRandomHost(ip) {
+                const types = ['computer', 'laptop', 'phone', 'tablet', 'iot'];
+                const servicesOptions = {
+                    'computer': ['http', 'ping'],
+                    'laptop': ['ping'],
+                    'phone': ['ping'],
+                    'tablet': ['ping'],
+                    'iot': ['http', 'ping'],
+                    'router': ['http', 'https', 'ping'],
+                    'server': ['http', 'https', 'ssh', 'ftp']
+                };
+                
+                const type = types[Math.floor(Math.random() * types.length)];
+                const services = servicesOptions[type] || ['ping'];
+                
+                return {
+                    hostname: `host-${ip.split('.')[3]}.local`,
+                    services: services,
+                    type: type
+                };
+            }
+            
+            showScanExplanation(networkRange, totalIPs) {
+                console.log(`🔍 Simulando escaneo de ${networkRange}`);
+                console.log(`📡 Escaneando ${totalIPs} direcciones IP...`);
+            }
+            
+            getRandomResponseTime() {
+                return Math.floor(Math.random() * 100) + 10;
+            }
+            
+            delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+            
+            getRealNmapCommand(networkRange, scanType) {
+                const commands = {
+                    'discovery': `nmap -sn ${networkRange}`,
+                    'port-scan': `nmap -sS ${networkRange}`,
+                    'os-detection': `nmap -O ${networkRange}`,
+                    'vulnerability': `nmap --script vuln ${networkRange}`
+                };
+                return commands[scanType] || commands.discovery;
+            }
+        }
+
+        const simulator = new EducationalNetworkSimulator();
+        let currentScan = null;
+        
+        async function startEducationalScan() {
+            const scanInput = document.getElementById('scanInput');
+            const scanType = document.getElementById('scanType').value;
+            const networkRange = scanInput.value.trim();
+            
+            if (!networkRange) {
+                alert('Por favor ingresa un rango de red para simular');
+                return;
+            }
+            
+            if (currentScan) {
+                alert('Ya hay una simulación en progreso');
+                return;
+            }
+            
+            document.getElementById('emptyState').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+            document.getElementById('resultsContainer').className = 'results-container result-info';
+            document.getElementById('scanResults').innerHTML = `
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Simulando escaneo <strong>${getScanTypeName(scanType)}</strong> de: <strong>${networkRange}</strong></p>
+                    <p style="color: var(--gray); font-size: 0.9rem;">🛡️ ${getScanDescription(scanType)}</p>
+                </div>
+            `;
+            document.getElementById('scanStatus').textContent = 'SIMULANDO...';
+            document.getElementById('scanStatus').className = 'status-badge status-info';
+            document.getElementById('technicalExplanation').style.display = 'none';
+            document.getElementById('scanStatistics').style.display = 'none';
+            
+            try {
+                currentScan = true;
+                
+                const scanResult = await simulator.simulateAdvancedScan(networkRange, scanType);
+                
+                document.getElementById('resultsContainer').className = 'results-container result-success';
+                document.getElementById('scanStatus').textContent = 'SIMULACIÓN COMPLETADA';
+                document.getElementById('scanStatus').className = 'status-badge status-success';
+                
+                displayAdvancedResults(scanResult, networkRange);
+                
+                // Mostrar explicación técnica
+                document.getElementById('realNmapCommand').textContent = simulator.getRealNmapCommand(networkRange, scanType);
+                document.getElementById('technicalExplanation').style.display = 'block';
+                
+            } catch (error) {
+                document.getElementById('scanResults').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i>
+                        <h3>Error en la simulación</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                document.getElementById('resultsContainer').className = 'results-container result-error';
+                document.getElementById('scanStatus').textContent = 'ERROR';
+                document.getElementById('scanStatus').className = 'status-badge status-danger';
+            } finally {
+                currentScan = false;
+            }
+        }
+        
+        function displayAdvancedResults(scanResult, networkRange) {
+            const { results, scanTime, scanType } = scanResult;
+            const resultsContainer = document.getElementById('scanResults');
+            
+            // Calcular estadísticas
+            const totalPorts = results.reduce((sum, host) => sum + (host.ports ? host.ports.length : 0), 0);
+            const totalVulns = results.reduce((sum, host) => sum + (host.vulnerabilities ? host.vulnerabilities.length : 0), 0);
+            
+            // Actualizar panel de estadísticas
+            document.getElementById('statHosts').textContent = results.length;
+            document.getElementById('statPorts').textContent = totalPorts;
+            document.getElementById('statVulns').textContent = totalVulns;
+            document.getElementById('statTime').textContent = scanTime + 's';
+            document.getElementById('scanStatistics').style.display = 'block';
+            
+            if (results.length > 0) {
+                let resultsHTML = `
+                    <div class="educational-info">
+                        <h4><i class="fas fa-chart-bar"></i> Resumen del Escaneo ${getScanTypeName(scanType)}</h4>
+                        <p>Se simularon <strong>${results.length} hosts activos</strong> de un total de 254 IPs en el rango ${networkRange}</p>
+                        <p><strong>Tiempo de simulación:</strong> ${scanTime} segundos</p>
+                    </div>
+                `;
+                
+                results.forEach(host => {
+                    const typeIcon = getTypeIcon(host.type);
+                    
+                    resultsHTML += `
+                        <div class="host-card">
+                            <div class="host-header">
+                                <div class="host-ip">
+                                    <i class="fas fa-server"></i> ${host.ip}
+                                    <small style="color: var(--gray); margin-left: 10px;">${host.hostname}</small>
+                                </div>
+                                <div class="status-badge status-success">
+                                    <i class="${typeIcon}"></i> ${host.type.toUpperCase()}
+                                </div>
+                            </div>
+                            
+                            <div class="host-info">
+                                <div class="info-item">
+                                    <span class="info-label">Hostname</span>
+                                    <span class="info-value">${host.hostname}</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Tipo</span>
+                                    <span class="info-value">${host.type}</span>
+                                </div>
+                                ${host.os ? `
+                                <div class="info-item">
+                                    <span class="info-label">Sistema Operativo</span>
+                                    <span class="info-value">${host.os} (${host.osAccuracy}% precisión)</span>
+                                </div>
+                                ` : ''}
+                                <div class="info-item">
+                                    <span class="info-label">Tiempo respuesta</span>
+                                    <span class="info-value">${host.responseTime} ms</span>
+                                </div>
+                            </div>
+                            
+                            ${host.ports && host.ports.length > 0 ? `
+                            <div style="margin-top: 15px;">
+                                <strong>Puertos Abiertos (${host.ports.length}):</strong>
+                                <div class="ports-grid">
+                                    ${host.ports.map(port => 
+                                        `<div class="port-item port-open">
+                                            ${port.port}/${port.service}
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                            ` : ''}
+                            
+                            ${host.vulnerabilities && host.vulnerabilities.length > 0 ? `
+                            <div style="margin-top: 15px;">
+                                <strong style="color: var(--danger);">Vulnerabilidades Detectadas (${host.vulnerabilities.length}):</strong>
+                                ${host.vulnerabilities.map(vuln => `
+                                    <div class="vulnerability-item vulnerability-${vuln.severity}">
+                                        <strong>${vuln.name}</strong> 
+                                        <span class="status-badge ${getVulnSeverityClass(vuln.severity)}" style="margin-left: 10px;">
+                                            ${vuln.severity.toUpperCase()}
+                                        </span><br>
+                                        <small><strong>CVE:</strong> ${vuln.cve}</small><br>
+                                        <small>${vuln.description}</small>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+                
+                resultsContainer.innerHTML = resultsHTML;
+            } else {
+                resultsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search" style="color: var(--warning);"></i>
+                        <h3>No se simularon hosts activos</h3>
+                        <p>En un escaneo real del rango <strong>${networkRange}</strong>, no se encontraron hosts respondiendo</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">
+                            Esto podría indicar: red incorrecta, firewall activado, o hosts apagados
+                        </p>
+                    </div>
+                `;
+            }
+        }
+        
+        function getScanTypeName(scanType) {
+            const names = {
+                'discovery': 'de Descubrimiento',
+                'port-scan': 'de Puertos', 
+                'os-detection': 'de Detección de SO',
+                'vulnerability': 'de Vulnerabilidades'
+            };
+            return names[scanType] || '';
+        }
+        
+        function getScanDescription(scanType) {
+            const descriptions = {
+                'discovery': 'Enviando paquetes ICMP para descubrir hosts activos...',
+                'port-scan': 'Escaneando puertos TCP en hosts descubiertos...', 
+                'os-detection': 'Analizando huellas digitales para detectar SO...',
+                'vulnerability': 'Ejecutando scripts de vulnerabilidad...'
+            };
+            return descriptions[scanType] || '';
+        }
+        
+        function getTypeIcon(type) {
+            const icons = {
+                'router': 'fa-router',
+                'computer': 'fa-desktop',
+                'laptop': 'fa-laptop',
+                'server': 'fa-server',
+                'phone': 'fa-mobile-alt',
+                'tablet': 'fa-tablet-alt',
+                'printer': 'fa-print',
+                'storage': 'fa-hdd',
+                'network': 'fa-network-wired',
+                'iot': 'fa-plug'
+            };
+            return icons[type] || 'fa-desktop';
+        }
+        
+        function getVulnSeverityClass(severity) {
+            const classes = {
+                'low': 'status-success',
+                'medium': 'status-warning', 
+                'high': 'status-danger',
+                'critical': 'status-danger'
+            };
+            return classes[severity] || 'status-warning';
+        }
+        
+        function quickScan(networkRange) {
+            document.getElementById('scanInput').value = networkRange;
+            startEducationalScan();
+        }
+        
+        function setScanType(scanType) {
+            document.getElementById('scanType').value = scanType;
+            document.getElementById('scanInput').focus();
+        }
+        
+        function exportScanReport() {
+            const networkRange = document.getElementById('scanInput').value;
+            const scanType = document.getElementById('scanType').value;
+            const results = document.getElementById('scanResults').innerText;
+            const stats = {
+                hosts: document.getElementById('statHosts').textContent,
+                ports: document.getElementById('statPorts').textContent,
+                vulns: document.getElementById('statVulns').textContent,
+                time: document.getElementById('statTime').textContent
+            };
+            
+            const report = `
+FORENCOMMUNITY - REPORTE DE ESCANEO EDUCATIVO
+============================================
+Fecha: ${new Date().toLocaleString()}
+Tipo de Escaneo: ${getScanTypeName(scanType)}
+Red Escaneada: ${networkRange}
+Comando Real Equivalente: ${simulator.getRealNmapCommand(networkRange, scanType)}
+
+ESTADÍSTICAS:
+-------------
+• Hosts Activos: ${stats.hosts}
+• Puertos Abiertos: ${stats.ports}
+• Vulnerabilidades: ${stats.vulns}
+• Tiempo Simulado: ${stats.time}
+
+RESULTADOS DETALLADOS:
+----------------------
+${results}
+
+NOTA IMPORTANTE:
+----------------
+Este es un reporte educativo generado por simulación.
+Los resultados mostrados son ejemplos para aprendizaje.
+Los escaneos reales requieren herramientas como Nmap y permisos adecuados.
+
+FORENCOMMUNITY - Tu privacidad es tu derecho
+            `;
+            
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `reporte-escaneo-${networkRange.replace(/\//g, '-')}-${new Date().getTime()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('📄 Reporte exportado correctamente');
+        }
+        
+        function showRealTutorial() {
+            alert(`🎓 TUTORIAL REAL - Cómo escanear tu red:\n\n1. Abre terminal/consola\n2. Descubre tu IP: ipconfig (Win) / ifconfig (Linux/Mac)\n3. Identifica tu red (ej: 192.168.1.0/24)\n4. Instala Nmap: https://nmap.org/download.html\n5. Ejecuta: nmap -sn 192.168.1.0/24\n6. Para puertos: nmap -sS IP_DEL_HOST\n7. Para SO: nmap -O IP_DEL_HOST\n8. Para vulnerabilidades: nmap --script vuln IP_DEL_HOST`);
+        }
+        
+        function clearResults() {
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('scanInput').value = '192.168.1.0/24';
+            document.getElementById('scanType').value = 'discovery';
+            document.getElementById('scanInput').focus();
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--primary);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: var(--card-shadow);
+                z-index: 1000;
+                font-weight: 600;
+                max-width: 300px;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('scanInput').focus();
+            document.getElementById('resultsContainer').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

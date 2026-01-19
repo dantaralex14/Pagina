@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #ecf0f1;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #27ae60;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .scenario {
+            padding: 30px;
+            display: none;
+        }
+        
+        .scenario.active {
+            display: block;
+        }
+        
+        .scenario-content {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .option-btn {
+            padding: 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        
+        .option-btn:hover {
+            border-color: #3498db;
+            background: #f0f8ff;
+            transform: translateY(-2px);
+        }
+        
+        .result {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .correct { 
+            background: #d4edda; 
+            border: 2px solid #28a745;
+        }
+        
+        .wrong { 
+            background: #f8d7da; 
+            border: 2px solid #dc3545;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: #34495e;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+        }
+        
+        .next-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .next-btn:hover {
+            background: #c0392b;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🛡️ Simulador de Seguridad - 10 Escenarios</h1>
+            <div class="stats">
+                <span>Puntuación: <span id="score">0</span>/10</span>
+                <span>Escenario: <span id="current-scenario">1</span>/10</span>
+            </div>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <!-- Escenario 1 -->
+        <div id="scenario-1" class="scenario active">
+            <div class="scenario-content">
+                <h3>📧 Escenario 1: Correo de Netflix</h3>
+                <p><strong>"¡URGENTE! Tu cuenta de Netflix será cancelada en 24 horas. 
+                <a href='#'>Haz clic aquí para verificar tu información de pago</a>"</strong></p>
+                <p>El correo parece legítimo, pero el enlace va a "netflix-security.com"</p>
+            </div>
+            
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(1, 'phishing')">🚨 Es phishing - No hacer clic</button>
+                <button class="option-btn" onclick="checkAnswer(1, 'legitimo')">✅ Es legítimo - Verificar mi cuenta</button>
+            </div>
+            
+            <div id="result-1" class="result"></div>
+        </div>
+
+        <!-- Escenario 2 -->
+        <div id="scenario-2" class="scenario">
+            <div class="scenario-content">
+                <h3>📞 Escenario 2: Llamada de Soporte</h3>
+                <p><strong>"Hola, soy Juan del soporte técnico de Microsoft. Hemos detectado virus en tu computadora Windows..."</strong></p>
+                <p>La persona suena profesional y te pide que descargues un programa para "solucionar el problema".</p>
+            </div>
+            
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(2, 'colgar')">📞 Colgar inmediatamente</button>
+                <button class="option-btn" onclick="checkAnswer(2, 'seguir')">💬 Seguir hablando para obtener más información</button>
+                <button class="option-btn" onclick="checkAnswer(2, 'verificar')">🔒 Pedir número de caso y verificar con Microsoft oficial</button>
+            </div>
+            
+            <div id="result-2" class="result"></div>
+        </div>
+
+        <!-- Escenario 3 -->
+        <div id="scenario-3" class="scenario">
+            <div class="scenario-content">
+                <h3>🔐 Escenario 3: SMS de Banco</h3>
+                <p><strong>"BBVA: Se detectó actividad sospechosa. Para evitar el bloqueo, confirma tu identidad: https://bbva-seguridad.com/verificar"</strong></p>
+                <p>El mensaje viene de un número normal (no el número oficial del banco).</p>
+            </div>
+            
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(3, 'phishing')">🚨 Es phishing - Eliminar SMS</button>
+                <button class="option-btn" onclick="checkAnswer(3, 'llamar')">📱 Llamar al banco usando el número oficial de mi tarjeta</button>
+                <button class="option-btn" onclick="checkAnswer(3, 'clic')">🔗 Hacer clic para verificar (por si acaso)</button>
+            </div>
+            
+            <div id="result-3" class="result"></div>
+        </div>
+
+        <!-- Escenarios 4-10 seguirían la misma estructura -->
+        
+        <!-- Pantalla final -->
+        <div id="final-screen" class="scenario" style="text-align: center; padding: 40px; display: none;">
+            <h2>🎉 ¡Juego Completado!</h2>
+            <div id="final-score" style="font-size: 24px; margin: 20px 0;"></div>
+            <div id="final-message"></div>
+            <button class="next-btn" onclick="restartGame()">🔄 Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script>
+        const scenarios = [
+            {
+                id: 1,
+                correct: 'phishing',
+                explanation: {
+                    correct: "✅ Correcto! Netflix nunca usa dominios diferentes ni pide verificación urgente. Siempre verifica la URL oficial.",
+                    wrong: "❌ Peligro! Este es phishing. Los cibercriminales usan urgencia para que actúes sin pensar."
+                }
+            },
+            {
+                id: 2,
+                correct: 'colgar',
+                explanation: {
+                    correct: "✅ Excelente! Microsoft nunca llama sin solicitud previa. Es una estafa común.",
+                    wrong: "❌ Riesgo alto! Nunca descargues software de llamadas no solicitadas."
+                }
+            },
+            {
+                id: 3,
+                correct: 'llamar',
+                explanation: {
+                    correct: "✅ Perfecto! Usar el número oficial de tu tarjeta es la forma segura de verificar.",
+                    wrong: "❌ Cuidado! Los SMS de bancos falsos son muy comunes. Verifica siempre por canales oficiales."
+                }
+            }
+            // Agregar 7 escenarios más aquí...
+        ];
+
+        let score = 0;
+        let currentScenario = 1;
+        const totalScenarios = 10;
+
+        function checkAnswer(scenarioId, answer) {
+            const scenario = scenarios.find(s => s.id === scenarioId);
+            const resultDiv = document.getElementById(`result-${scenarioId}`);
+            const isCorrect = (answer === scenario.correct);
+
+            // Deshabilitar botones después de responder
+            disableButtons(scenarioId);
+
+            // Mostrar resultado
+            resultDiv.innerHTML = `
+                <h4>${isCorrect ? '✅ Correcto' : '❌ Incorrecto'}</h4>
+                <p>${isCorrect ? scenario.explanation.correct : scenario.explanation.wrong}</p>
+                <button class="next-btn" onclick="nextScenario()">Siguiente Escenario ➡️</button>
+            `;
+            
+            resultDiv.className = `result ${isCorrect ? 'correct' : 'wrong'}`;
+            resultDiv.style.display = 'block';
+
+            // Actualizar puntuación
+            if (isCorrect) {
+                score++;
+                updateScore();
+            }
+
+            // Actualizar progreso
+            updateProgress();
+        }
+
+        function disableButtons(scenarioId) {
+            const buttons = document.querySelectorAll(`#scenario-${scenarioId} .option-btn`);
+            buttons.forEach(btn => {
+                btn.style.opacity = '0.6';
+                btn.disabled = true;
+            });
+        }
+
+        function nextScenario() {
+            document.getElementById(`scenario-${currentScenario}`).classList.remove('active');
+            currentScenario++;
+            
+            if (currentScenario <= totalScenarios) {
+                document.getElementById(`scenario-${currentScenario}`).classList.add('active');
+                updateProgress();
+            } else {
+                showFinalScreen();
+            }
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+            document.getElementById('current-scenario').textContent = currentScenario;
+        }
+
+        function updateProgress() {
+            const progress = (currentScenario / totalScenarios) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+
+        function showFinalScreen() {
+            document.getElementById('final-screen').style.display = 'block';
+            document.getElementById('final-score').textContent = `Puntuación Final: ${score}/${totalScenarios}`;
+            
+            let message = '';
+            if (score >= 9) message = "🎖️ ¡Eres un experto en seguridad!";
+            else if (score >= 7) message = "👍 Buen trabajo, pero aún puedes mejorar";
+            else message = "📚 ¡Sigue aprendiendo sobre seguridad digital!";
+            
+            document.getElementById('final-message').textContent = message;
+        }
+
+        function restartGame() {
+            score = 0;
+            currentScenario = 1;
+            updateScore();
+            updateProgress();
+            
+            document.getElementById('final-screen').style.display = 'none';
+            document.querySelectorAll('.scenario').forEach((scenario, index) => {
+                scenario.classList.toggle('active', index === 0);
+                scenario.style.display = index === 0 ? 'block' : 'none';
+            });
+            
+            // Reactivar botones
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.style.opacity = '1';
+                btn.disabled = false;
+            });
+            
+            // Limpiar resultados
+            document.querySelectorAll('.result').forEach(result => {
+                result.style.display = 'none';
+            });
+        }
+
+        // Inicializar
+        updateScore();
+        updateProgress();
+    </script>
+</body>
+</html>

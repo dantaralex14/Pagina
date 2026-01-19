@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encriptador Avanzado | FORENCOMMUNITY</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1E3A8A;
+      --primary-dark: #162c6d;
+      --secondary: #458091;
+      --accent: #FF9E1A;
+      --light: #F9FAFB;
+      --dark: #171717;
+      --gray: #6B7280;
+      --muted: #383868;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --maxw: 1200px;
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .header-content {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      height: 50px;
+      width: auto;
+      max-width: 220px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      margin-left: 14px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Botón volver */
+    .btn-volver {
+      display: inline-flex;
+      align-items: center;
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .btn-volver i {
+      margin-right: 8px;
+    }
+
+    .btn-volver:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 30px;
+    }
+
+    .card h1 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .card-description {
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+
+    /* Tabs principales */
+    .main-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .main-tab {
+      padding: 12px 24px;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .main-tab.active {
+      color: var(--primary);
+    }
+
+    .main-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Form elements */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 120px;
+    }
+
+    /* Botones */
+    .btn-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn i {
+      margin-right: 8px;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-copy {
+      background: var(--secondary);
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .btn-copy:hover {
+      background: #3a7080;
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #0da271;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+    }
+
+    .btn-warning:hover {
+      background: #d97706;
+    }
+
+    /* Info tabs */
+    .info-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .info-tab {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px;
+      background: #f1f5f9;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .info-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .info-content {
+      display: none;
+      padding: 15px;
+      background: #f8fafc;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .info-content.active {
+      display: block;
+    }
+
+    /* Resultado */
+    .resultado {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1.1rem;
+      text-align: left;
+      margin: 20px 0;
+      word-break: break-all;
+      border: 2px dashed #cbd5e1;
+      min-height: 80px;
+    }
+
+    .resultado:empty::before {
+      content: "El resultado aparecerá aquí...";
+      color: #94a3b8;
+      font-style: italic;
+      font-family: sans-serif;
+    }
+
+    /* Comparador de hashes */
+    .comparador {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      .comparador {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Info box */
+    .info-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      max-width: 280px;
+      z-index: 9999;
+    }
+
+    .info-box.show {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 30px 0;
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      
+      nav {
+        margin-top: 15px;
+        justify-content: center;
+      }
+      
+      nav a {
+        margin: 5px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px;
+      }
+      
+      .card h1 {
+        font-size: 1.8rem;
+      }
+      
+      .main-tabs {
+        flex-direction: column;
+      }
+      
+      .main-tab {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+          <img src="Logo_FOREN.png" alt="FORENCOMMUNITY" class="logo-img">
+        </a>
+      </div>
+      <nav>
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#quienes-somos">Quiénes Somos</a>
+        <a href="index.html#recursos">Recursos</a>
+        <a href="index.html#comunidad">Comunidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="container">
+    <a href="index.html" class="btn-volver">
+      <i class="fas fa-arrow-left"></i> Volver al Inicio
+    </a>
+    
+    <div class="card">
+      <h1><i class="fas fa-lock"></i> Encriptador Avanzado</h1>
+      <p class="card-description">Herramienta completa para cifrado, descifrado y comparación de hashes</p>
+      
+      <!-- Tabs principales -->
+      <div class="main-tabs">
+        <button class="main-tab active" onclick="openMainTab('cifrado')">Cifrado/Descifrado</button>
+        <button class="main-tab" onclick="openMainTab('comparador')">Comparador de Hashes</button>
+      </div>
+
+      <!-- TAB 1: CIFRADO/DESCIFRADO -->
+      <div id="cifrado" class="tab-content active">
+        <!-- Pestañas informativas -->
+        <div class="info-tabs">
+          <div class="info-tab active" onclick="mostrarInfo('base64')">Base64</div>
+          <div class="info-tab" onclick="mostrarInfo('sha256')">SHA256</div>
+          <div class="info-tab" onclick="mostrarInfo('md5')">MD5</div>
+          <div class="info-tab" onclick="mostrarInfo('rot13')">ROT13</div>
+          <div class="info-tab" onclick="mostrarInfo('reverse')">Reverse</div>
+          <div class="info-tab" onclick="mostrarInfo('base32')">Base32</div>
+          <div class="info-tab" onclick="mostrarInfo('aes')">AES</div>
+          <div class="info-tab" onclick="mostrarInfo('caesar')">César</div>
+        </div>
+        
+        <div class="info-content active" id="info-base64">
+          <h4><i class="fas fa-info-circle"></i> Base64</h4>
+          <p><strong>Codificación reversible</strong> que convierte datos binarios a ASCII.</p>
+          <p><b>Usos:</b> Transferencia de datos, almacenamiento, correos electrónicos.</p>
+        </div>
+        
+        <div class="info-content" id="info-sha256">
+          <h4><i class="fas fa-info-circle"></i> SHA256</h4>
+          <p><strong>Función hash criptográfica</strong> de 256 bits. <b>Irreversible</b>.</p>
+          <p><b>Usos:</b> Blockchain, verificaciones de integridad, contraseñas.</p>
+        </div>
+
+        <div class="info-content" id="info-md5">
+          <h4><i class="fas fa-info-circle"></i> MD5</h4>
+          <p><strong>Función hash de 128 bits</strong>. <b>Irreversible</b> pero <b>insegura</b>.</p>
+          <p><b>Usos:</b> Verificación de archivos, checksums (no para contraseñas).</p>
+        </div>
+
+        <div class="info-content" id="info-rot13">
+          <h4><i class="fas fa-info-circle"></i> ROT13</h4>
+          <p><strong>Cifrado por sustitución</strong> que desplaza cada letra 13 posiciones. <b>Reversible</b>.</p>
+          <p><b>Usos:</b> Ofuscación de texto, spoilers.</p>
+        </div>
+
+        <div class="info-content" id="info-reverse">
+          <h4><i class="fas fa-info-circle"></i> Reverse</h4>
+          <p><strong>Inversión de texto</strong>. <b>Reversible</b> aplicando la misma operación.</p>
+          <p><b>Usos:</b> Ofuscación básica, ejercicios.</p>
+        </div>
+
+        <div class="info-content" id="info-base32">
+          <h4><i class="fas fa-info-circle"></i> Base32</h4>
+          <p><strong>Codificación similar a Base64</strong> pero usando solo mayúsculas y dígitos. <b>Reversible</b>.</p>
+          <p><b>Usos:</b> URLs seguras, códigos de verificación.</p>
+        </div>
+
+        <div class="info-content" id="info-aes">
+          <h4><i class="fas fa-info-circle"></i> AES</h4>
+          <p><strong>Advanced Encryption Standard</strong>. Cifrado simétrico seguro. <b>Reversible con clave</b>.</p>
+          <p><b>Usos:</b> Cifrado de archivos, comunicaciones seguras, VPNs.</p>
+        </div>
+
+        <div class="info-content" id="info-caesar">
+          <h4><i class="fas fa-info-circle"></i> Cifrado César</h4>
+          <p><strong>Cifrado por desplazamiento</strong> clásico. <b>Reversible</b> con el desplazamiento correcto.</p>
+          <p><b>Usos:</b> Cifrado histórico, ejercicios educativos.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="texto">Texto a procesar:</label>
+          <textarea id="texto" placeholder="Escribe aquí el texto que deseas cifrar o descifrar..."></textarea>
+        </div>
+
+        <!-- Campo para clave AES -->
+        <div class="form-group" id="aes-key-container" style="display: none;">
+          <label for="aes-key">Clave AES (16 caracteres):</label>
+          <input type="text" id="aes-key" placeholder="Ej: miclaveaes123456" maxlength="16">
+        </div>
+
+        <!-- Campo para desplazamiento César -->
+        <div class="form-group" id="caesar-shift-container" style="display: none;">
+          <label for="caesar-shift">Desplazamiento (1-25):</label>
+          <input type="number" id="caesar-shift" min="1" max="25" value="3">
+        </div>
+        
+        <div class="btn-container">
+          <button class="btn" onclick="convertirBase64()">
+            <i class="fas fa-code"></i> Base64
+          </button>
+          <button class="btn" onclick="convertirSHA256()">
+            <i class="fas fa-hashtag"></i> SHA256
+          </button>
+          <button class="btn" onclick="convertirMD5()">
+            <i class="fas fa-fingerprint"></i> MD5
+          </button>
+          <button class="btn" onclick="convertirROT13()">
+            <i class="fas fa-exchange-alt"></i> ROT13
+          </button>
+          <button class="btn" onclick="convertirReverse()">
+            <i class="fas fa-retweet"></i> Reverse
+          </button>
+          <button class="btn" onclick="convertirBase32()">
+            <i class="fas fa-layer-group"></i> Base32
+          </button>
+          <button class="btn" onclick="cifrarAES()">
+            <i class="fas fa-shield-alt"></i> Cifrar AES
+          </button>
+          <button class="btn" onclick="descifrarAES()">
+            <i class="fas fa-unlock"></i> Descifrar AES
+          </button>
+          <button class="btn" onclick="cifrarCesar()">
+            <i class="fas fa-key"></i> Cifrar César
+          </button>
+          <button class="btn" onclick="descifrarCesar()">
+            <i class="fas fa-undo"></i> Descifrar César
+          </button>
+        </div>
+        
+        <div class="resultado" id="resultado"></div>
+        
+        <button class="btn btn-copy" onclick="copiarResultado()">
+          <i class="fas fa-copy"></i> Copiar Resultado
+        </button>
+      </div>
+
+      <!-- TAB 2: COMPARADOR DE HASHES -->
+      <div id="comparador" class="tab-content">
+        <h3><i class="fas fa-balance-scale"></i> Comparador de Hashes</h3>
+        <p>Compara dos hashes para verificar si son iguales (útil para verificar integridad de archivos).</p>
+        
+        <div class="comparador">
+          <div class="form-group">
+            <label for="hash1">Hash 1:</label>
+            <textarea id="hash1" placeholder="Pega el primer hash aquí..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="hash2">Hash 2:</label>
+            <textarea id="hash2" placeholder="Pega el segundo hash aquí..."></textarea>
+          </div>
+        </div>
+        
+        <button class="btn btn-success" onclick="compararHashes()">
+          <i class="fas fa-equals"></i> Comparar Hashes
+        </button>
+        
+        <div class="resultado" id="resultado-comparador"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>&copy; 2025 FORENCOMMUNITY · Tu privacidad es tu derecho</p>
+  </footer>
+  
+  <div id="infoBox" class="info-box"></div>
+
+  <!-- CryptoJS desde CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  
+  <script>
+    // Alfabeto para Base32
+    const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    
+    // ========== FUNCIONES DE NAVEGACIÓN ==========
+    function openMainTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      document.querySelectorAll('.main-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.getElementById(tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    function mostrarInfo(tipo) {
+      document.querySelectorAll('.info-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      document.querySelectorAll('.info-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.getElementById(`info-${tipo}`).classList.add('active');
+      
+      // Mostrar/ocultar campos adicionales según el algoritmo
+      document.getElementById('aes-key-container').style.display = tipo === 'aes' ? 'block' : 'none';
+      document.getElementById('caesar-shift-container').style.display = tipo === 'caesar' ? 'block' : 'none';
+      
+      // Encontrar y activar la pestaña correcta
+      const tabs = document.querySelectorAll('.info-tab');
+      tabs.forEach((tab, index) => {
+        if (tab.textContent.toLowerCase().includes(tipo)) {
+          tab.classList.add('active');
+        }
+      });
+    }
+
+    function mostrarNotificacion(mensaje) {
+      const box = document.getElementById("infoBox");
+      box.textContent = mensaje;
+      box.classList.add("show");
+      setTimeout(() => box.classList.remove("show"), 3000);
+    }
+
+    function validarTexto() {
+      const texto = document.getElementById("texto").value.trim();
+      if (!texto) {
+        mostrarNotificacion("Por favor escribe algún texto primero");
+        return false;
+      }
+      return true;
+    }
+
+    // ========== FUNCIONES DE CIFRADO/DESCIFRADO ==========
+    
+    // Base64
+    function convertirBase64() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      try {
+        const resultado = btoa(unescape(encodeURIComponent(texto)));
+        document.getElementById("resultado").textContent = resultado;
+        mostrarNotificacion("Texto convertido a Base64 correctamente");
+      } catch (error) {
+        mostrarNotificacion("Error al convertir el texto");
+        console.error(error);
+      }
+    }
+
+    // SHA256
+    function convertirSHA256() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      try {
+        const hash = CryptoJS.SHA256(texto).toString();
+        document.getElementById("resultado").textContent = hash;
+        mostrarNotificacion("Texto hasheado con SHA256 correctamente");
+      } catch (error) {
+        mostrarNotificacion("Error al hashear el texto");
+        console.error(error);
+      }
+    }
+
+    // MD5
+    function convertirMD5() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      try {
+        const hash = CryptoJS.MD5(texto).toString();
+        document.getElementById("resultado").textContent = hash;
+        mostrarNotificacion("Texto hasheado con MD5 correctamente");
+      } catch (error) {
+        mostrarNotificacion("Error al hashear el texto con MD5");
+        console.error(error);
+      }
+    }
+
+    // ROT13
+    function convertirROT13() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      try {
+        const resultado = texto.replace(/[a-zA-Z]/g, function(c) {
+          const base = c <= 'Z' ? 65 : 97;
+          return String.fromCharCode((c.charCodeAt(0) - base + 13) % 26 + base);
+        });
+        document.getElementById("resultado").textContent = resultado;
+        mostrarNotificacion("Texto cifrado con ROT13 correctamente");
+      } catch (error) {
+        mostrarNotificacion("Error al cifrar el texto con ROT13");
+        console.error(error);
+      }
+    }
+
+    // Reverse
+    function convertirReverse() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      try {
+        const resultado = texto.split('').reverse().join('');
+        document.getElementById("resultado").textContent = resultado;
+        mostrarNotificacion("Texto invertido correctamente");
+      } catch (error) {
+        mostrarNotificacion("Error al invertir el texto");
+        console.error(error);
+      }
+    }
+
+    // Base32
+    function convertirBase32() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      try {
+        let result = '';
+        let buffer = 0;
+        let bitsLeft = 0;
+        
+        for (let i = 0; i < texto.length; i++) {
+          buffer = (buffer << 8) | texto.charCodeAt(i);
+          bitsLeft += 8;
+          
+          while (bitsLeft >= 5) {
+            bitsLeft -= 5;
+            result += BASE32_ALPHABET[(buffer >> bitsLeft) & 31];
+          }
+        }
+        
+        if (bitsLeft > 0) {
+          result += BASE32_ALPHABET[(buffer << (5 - bitsLeft)) & 31];
+        }
+        
+        while (result.length % 8 !== 0) {
+          result += '=';
+        }
+        
+        document.getElementById("resultado").textContent = result;
+        mostrarNotificacion("Texto convertido a Base32 correctamente");
+      } catch (error) {
+        mostrarNotificacion("Error al convertir a Base32");
+        console.error(error);
+      }
+    }
+
+    // AES Encryption
+    function cifrarAES() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      const clave = document.getElementById("aes-key").value;
+      
+      if (!clave || clave.length !== 16) {
+        mostrarNotificacion("La clave AES debe tener exactamente 16 caracteres");
+        return;
+      }
+      
+      try {
+        const encrypted = CryptoJS.AES.encrypt(texto, clave).toString();
+        document.getElementById("resultado").textContent = encrypted;
+        mostrarNotificacion("Texto cifrado con AES correctamente");
+      } catch (error) {
+        mostrarNotificacion("Error al cifrar con AES");
+        console.error(error);
+      }
+    }
+
+    // AES Decryption
+    function descifrarAES() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      const clave = document.getElementById("aes-key").value;
+      
+      if (!clave || clave.length !== 16) {
+        mostrarNotificacion("La clave AES debe tener exactamente 16 caracteres");
+        return;
+      }
+      
+      try {
+        const decrypted = CryptoJS.AES.decrypt(texto, clave).toString(CryptoJS.enc.Utf8);
+        document.getElementById("resultado").textContent = decrypted || "Error: Clave incorrecta o texto cifrado inválido";
+        if (decrypted) {
+          mostrarNotificacion("Texto descifrado con AES correctamente");
+        } else {
+          mostrarNotificacion("Error al descifrar - clave incorrecta");
+        }
+      } catch (error) {
+        mostrarNotificacion("Error al descifrar con AES");
+        console.error(error);
+      }
+    }
+
+    // Cifrado César
+    function cifrarCesar() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      const desplazamiento = parseInt(document.getElementById("caesar-shift").value);
+      
+      try {
+        const resultado = texto.replace(/[a-zA-Z]/g, function(c) {
+          const base = c <= 'Z' ? 65 : 97;
+          return String.fromCharCode((c.charCodeAt(0) - base + desplazamiento) % 26 + base);
+        });
+        document.getElementById("resultado").textContent = resultado;
+        mostrarNotificacion(`Texto cifrado con César (desplazamiento: ${desplazamiento})`);
+      } catch (error) {
+        mostrarNotificacion("Error al cifrar con César");
+        console.error(error);
+      }
+    }
+
+    // Descifrado César
+    function descifrarCesar() {
+      if (!validarTexto()) return;
+      const texto = document.getElementById("texto").value;
+      const desplazamiento = parseInt(document.getElementById("caesar-shift").value);
+      
+      try {
+        const resultado = texto.replace(/[a-zA-Z]/g, function(c) {
+          const base = c <= 'Z' ? 65 : 97;
+          return String.fromCharCode((c.charCodeAt(0) - base - desplazamiento + 26) % 26 + base);
+        });
+        document.getElementById("resultado").textContent = resultado;
+        mostrarNotificacion(`Texto descifrado con César (desplazamiento: ${desplazamiento})`);
+      } catch (error) {
+        mostrarNotificacion("Error al descifrar con César");
+        console.error(error);
+      }
+    }
+
+    // ========== COMPARADOR DE HASHES ==========
+    function compararHashes() {
+      const hash1 = document.getElementById("hash1").value.trim();
+      const hash2 = document.getElementById("hash2").value.trim();
+      
+      if (!hash1 || !hash2) {
+        mostrarNotificacion("Por favor ingresa ambos hashes para comparar");
+        return;
+      }
+      
+      const resultado = document.getElementById("resultado-comparador");
+      
+      if (hash1 === hash2) {
+        resultado.innerHTML = `<div style="color: var(--success); font-weight: bold;">
+          <i class="fas fa-check-circle"></i> LOS HASHES COINCIDEN
+        </div>
+        <p style="margin-top: 10px;">Los archivos o textos son idénticos.</p>`;
+      } else {
+        resultado.innerHTML = `<div style="color: var(--danger); font-weight: bold;">
+          <i class="fas fa-times-circle"></i> LOS HASHES NO COINCIDEN
+        </div>
+        <p style="margin-top: 10px;">Los archivos o textos son diferentes.</p>`;
+      }
+    }
+
+    // ========== FUNCIONES UTILITARIAS ==========
+    function copiarResultado() {
+      const resultado = document.getElementById("resultado").textContent;
+      if (resultado && resultado !== "El resultado aparecerá aquí...") {
+        navigator.clipboard.writeText(resultado)
+          .then(() => mostrarNotificacion("¡Resultado copiado al portapapeles!"))
+          .catch(() => mostrarNotificacion("Error al copiar el resultado"));
+      } else {
+        mostrarNotificacion("No hay resultado para copiar");
+      }
+    }
+
+    // Enter para convertir a Base64
+    document.getElementById("texto").addEventListener("keypress", function(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        convertirBase64();
+      }
+    });
+
+    // Inicializar mostrando info de Base64
+    mostrarInfo('base64');
+  </script>
+</body>
+</html>

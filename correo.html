@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correos Temporales | FORENCOMMUNITY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --primary-dark: #162c6d;
+            --secondary: #458091;
+            --accent: #FF9E1A;
+            --light: #F9FAFB;
+            --dark: #171717;
+            --gray: #6B7280;
+            --muted: #383868;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #d97706;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --maxw: 1000px;
+            --radius: 12px;
+            --icon-privacy: #3B82F6;
+            --icon-email: #8B5CF6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            max-width: 220px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            margin-left: 14px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .btn-volver:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Principal */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Generador de Emails */
+        .email-generator {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .generated-email {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid var(--success);
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--success);
+            font-family: monospace;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Botones */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-copy {
+            background: var(--success);
+        }
+
+        .btn-copy:hover {
+            background: #15803d;
+        }
+
+        .btn-new {
+            background: var(--accent);
+        }
+
+        .btn-new:hover {
+            background: #e68900;
+        }
+
+        .btn-clear {
+            background: var(--danger);
+        }
+
+        .btn-clear:hover {
+            background: #b91c1c;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Boxes de información */
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* Lista de emails */
+        .email-list {
+            margin-top: 30px;
+        }
+
+        .email-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .email-list-header h3 {
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .email-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .email-item:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .email-address {
+            flex-grow: 1;
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .email-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Estado vacío */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+            color: var(--icon-email);
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--muted);
+        }
+
+        .empty-state small {
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav a {
+                margin: 5px;
+            }
+            
+            .logo {
+                justify-content: center;
+                min-width: auto;
+            }
+            
+            .logo-img {
+                max-width: 180px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .email-list-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .email-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .email-actions {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .generated-email {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+                    <img src="Logo_FOREN.png" alt="FORENCOMMUNITY" class="logo-img">
+                </a>
+            </div>
+            <nav>
+                <a href="index.html#inicio">Inicio</a>
+                <a href="index.html#quienes-somos">Quiénes Somos</a>
+                <a href="index.html#recursos">Recursos</a>
+                <a href="index.html#comunidad">Comunidad</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <a href="index.html" class="btn-volver">
+            <i class="fas fa-arrow-left"></i> Volver al Inicio
+        </a>
+        
+        <div class="card">
+            <h1><i class="fas fa-envelope" style="color: var(--icon-email);"></i> Generador de Correos Temporales</h1>
+            <p class="description">Protege tu identidad con correos electrónicos desechables para registros online</p>
+            <i> Este codigo se hizo de manera local diferenciandose de los ya existentes en internet </i>
+            
+            <div class="email-generator">
+                <h3 style="color: var(--primary); text-align: center; margin-bottom: 20px;">Generar Nuevo Correo Temporal</h3>
+                <div class="generated-email" id="generatedEmail">
+                    Haz clic en "Generar Correo" para comenzar
+                </div>
+                
+                <div class="actions">
+                    <button class="btn btn-new" onclick="generateEmail()">
+                        <i class="fas fa-plus"></i> Generar Correo
+                    </button>
+                    <button class="btn btn-copy" onclick="copyEmail()" id="copyBtn" disabled>
+                        <i class="fas fa-copy"></i> Copiar Correo
+                    </button>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4><i class="fas fa-info-circle" style="color: var(--primary);"></i> ¿Cómo funciona?</h4>
+                <p>Estos correos son direcciones temporales que puedes usar para registrarte en sitios web. No requieren contraseña y se eliminan automáticamente después de un tiempo.</p>
+            </div>
+            
+            <div class="warning-box">
+                <h4><i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i> Limitaciones</h4>
+                <p>Los correos generados son solo para demostración. Para uso real, recomendamos servicios como Temp-Mail, Guerrilla Mail o 10MinuteMail.</p>
+            </div>
+            
+            <div class="email-list">
+                <div class="email-list-header">
+                    <h3><i class="fas fa-history" style="color: var(--primary);"></i> Tus Correos Generados</h3>
+                    <button class="btn btn-clear btn-small" onclick="clearAllEmails()" id="clearBtn" disabled>
+                        <i class="fas fa-trash"></i> Limpiar Todo
+                    </button>
+                </div>
+                <div id="emailList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>&copy; 2025 FORENCOMMUNITY · Tu privacidad es tu derecho</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">
+            <i class="fas fa-envelope"></i> Protege tu Identidad Digital
+        </p>
+    </footer>
+
+    <script>
+        let currentEmail = '';
+        let generatedEmails = JSON.parse(localStorage.getItem('foren_emails')) || [];
+
+        // Mostrar emails guardados al cargar
+        displaySavedEmails();
+
+        function generateEmail() {
+            const domains = [
+                'temp-mail.org', 'guerrillamail.com', '10minutemail.com', 
+                'yopmail.com', 'mailinator.com', 'tempinbox.com',
+                'fakeinbox.com', 'trashmail.com', 'disposablemail.com'
+            ];
+            
+            const adjectives = ['seguro', 'rapido', 'privado', 'anonimo', 'temporal', 'protegido', 'confiable', 'discreto', 'oculto'];
+            const nouns = ['usuario', 'correo', 'email', 'cuenta', 'identidad', 'digital', 'cliente', 'acceso', 'registro'];
+            const numbers = Math.floor(1000 + Math.random() * 9000);
+            
+            const adjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+            const noun = nouns[Math.floor(Math.random() * nouns.length)];
+            const domain = domains[Math.floor(Math.random() * domains.length)];
+            
+            currentEmail = `${adjective}.${noun}${numbers}@${domain}`;
+            
+            document.getElementById('generatedEmail').textContent = currentEmail;
+            document.getElementById('copyBtn').disabled = false;
+            
+            // Guardar en la lista
+            if (!generatedEmails.includes(currentEmail)) {
+                generatedEmails.unshift(currentEmail);
+                if (generatedEmails.length > 15) {
+                    generatedEmails.pop();
+                }
+                localStorage.setItem('foren_emails', JSON.stringify(generatedEmails));
+                displaySavedEmails();
+            }
+        }
+
+        function copyEmail() {
+            navigator.clipboard.writeText(currentEmail).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
+                copyBtn.style.background = '#16a34a';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = '';
+                }, 2000);
+            }).catch(() => {
+                // Fallback para navegadores antiguos
+                const textArea = document.createElement('textarea');
+                textArea.value = currentEmail;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                const copyBtn = document.getElementById('copyBtn');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
+                copyBtn.style.background = '#16a34a';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        function displaySavedEmails() {
+            const emailList = document.getElementById('emailList');
+            const clearBtn = document.getElementById('clearBtn');
+            
+            emailList.innerHTML = '';
+            
+            if (generatedEmails.length === 0) {
+                emailList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No hay correos generados aún</p>
+                        <small>Usa el botón "Generar Correo" para crear tu primer email temporal</small>
+                    </div>
+                `;
+                clearBtn.disabled = true;
+                return;
+            }
+            
+            clearBtn.disabled = false;
+            
+            generatedEmails.forEach((email, index) => {
+                const emailItem = document.createElement('div');
+                emailItem.className = 'email-item';
+                emailItem.innerHTML = `
+                    <span class="email-address">${email}</span>
+                    <div class="email-actions">
+                        <button class="btn btn-copy btn-small" onclick="copySpecificEmail('${email}')">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                        <button class="btn btn-clear btn-small" onclick="deleteEmail(${index})">
+                            <i class="fas fa-times"></i> Eliminar
+                        </button>
+                    </div>
+                `;
+                emailList.appendChild(emailItem);
+            });
+        }
+
+        function copySpecificEmail(email) {
+            navigator.clipboard.writeText(email).then(() => {
+                // Mostrar feedback visual
+                const buttons = document.querySelectorAll('.btn-copy');
+                buttons.forEach(btn => {
+                    if (btn.textContent.includes(email)) {
+                        const originalHTML = btn.innerHTML;
+                        btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+                        btn.style.background = '#16a34a';
+                        
+                        setTimeout(() => {
+                            btn.innerHTML = originalHTML;
+                            btn.style.background = '';
+                        }, 1500);
+                    }
+                });
+            }).catch(() => {
+                // Fallback
+                const textArea = document.createElement('textarea');
+                textArea.value = email;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert(`Correo copiado: ${email}`);
+            });
+        }
+
+        function deleteEmail(index) {
+            if (confirm('¿Estás seguro de que quieres eliminar este correo?')) {
+                generatedEmails.splice(index, 1);
+                localStorage.setItem('foren_emails', JSON.stringify(generatedEmails));
+                displaySavedEmails();
+            }
+        }
+
+        function clearAllEmails() {
+            if (generatedEmails.length === 0) {
+                return;
+            }
+            
+            if (confirm(`¿Estás seguro de que quieres eliminar todos los ${generatedEmails.length} correos guardados?`)) {
+                generatedEmails = [];
+                localStorage.setItem('foren_emails', JSON.stringify(generatedEmails));
+                displaySavedEmails();
+                
+                // Feedback visual
+                const clearBtn = document.getElementById('clearBtn');
+                const originalHTML = clearBtn.innerHTML;
+                clearBtn.innerHTML = '<i class="fas fa-check"></i> ¡Limpiado!';
+                clearBtn.style.background = '#16a34a';
+                
+                setTimeout(() => {
+                    clearBtn.innerHTML = originalHTML;
+                    clearBtn.style.background = '';
+                    clearBtn.disabled = true;
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>

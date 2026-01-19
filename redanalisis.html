@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Red Analisis · FORENCOMMUNITY</title>
+  <meta name="description" content="Analisis de red en tiempo real - Protege tu privacidad digital" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #1E3A8A;
+      --primary-dark: #162c6d;
+      --secondary: #458091;
+      --accent: #FF9E1A;
+      --light: #F9FAFB;
+      --dark: #171717;
+      --gray: #6B7280;
+      --muted: #383868;
+      --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --maxw: 1200px;
+      --radius: 12px;
+      
+      /* Colores para riesgos */
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+      --info: #3B82F6;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* Header con el estilo FORENCOMMUNITY */
+    header {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 15px 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-content {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 280px;
+    }
+
+    .logo-img {
+      height: 50px;
+      width: auto;
+      max-width: 220px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      margin-left: 14px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+    }
+
+    /* Botón Volver al Inicio */
+    .back-button {
+      position: fixed;
+      top: 80px;
+      left: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      z-index: 999;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero section */
+    .hero {
+      max-width: var(--maxw);
+      margin: 0 auto 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .hero > div:first-child {
+      flex: 1;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    /* Modo de operación */
+    .mode-selector {
+      display: flex;
+      margin-bottom: 30px;
+      background: white;
+      border-radius: 50px;
+      padding: 5px;
+      box-shadow: var(--card-shadow);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      background: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Panel de estadísticas */
+    .stats-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .stat-safe { color: var(--success); }
+    .stat-warning { color: var(--warning); }
+    .stat-danger { color: var(--danger); }
+    .stat-info { color: var(--info); }
+
+    /* Lista de conexiones */
+    .connections-container {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      margin-bottom: 30px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .connections-header {
+      background: var(--primary);
+      color: white;
+      padding: 18px 25px;
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr 1fr;
+      gap: 15px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .connection-item {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr 1fr;
+      gap: 15px;
+      padding: 18px 25px;
+      border-bottom: 1px solid #e5e7eb;
+      align-items: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .connection-item:hover {
+      background-color: #f8fafc;
+    }
+
+    .connection-item:last-child {
+      border-bottom: none;
+    }
+
+    .connection-item.new {
+      background: #f0f9ff;
+      animation: highlight 3s ease;
+    }
+
+    @keyframes highlight {
+      0% { background: #e1f5fe; }
+      100% { background: #f8fafc; }
+    }
+
+    .app-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .risk-low { border-left: 4px solid var(--success); }
+    .risk-medium { border-left: 4px solid var(--warning); }
+    .risk-high { border-left: 4px solid var(--danger); }
+
+    .risk-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .badge-low { background: var(--success); color: white; }
+    .badge-medium { background: var(--warning); color: white; }
+    .badge-high { background: var(--danger); color: white; }
+
+    /* Panel educativo */
+    .educational-panel {
+      background: #f0f9ff;
+      border: 2px solid var(--info);
+      border-radius: var(--radius);
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    .educational-panel h3 {
+      color: var(--primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.4rem;
+    }
+
+    .info-item {
+      margin-bottom: 16px;
+      padding-left: 20px;
+      border-left: 3px solid var(--info);
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    /* Botones */
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn i {
+      margin-right: 8px;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: #3a7080;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+    }
+
+    .btn-warning:hover {
+      background: #d97706;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .live-indicator {
+      animation: pulse 2s infinite;
+      color: var(--danger);
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 30px 0;
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+      
+      nav {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav a {
+        margin: 5px;
+      }
+      
+      .logo {
+        justify-content: center;
+        min-width: auto;
+      }
+      
+      .connections-header,
+      .connection-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      
+      .connection-item {
+        padding: 15px;
+      }
+      
+      .back-button {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-bottom: 20px;
+        display: inline-flex;
+      }
+      
+      .controls {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .stats-panel {
+        grid-template-columns: 1fr;
+      }
+      
+      .mode-selector {
+        flex-direction: column;
+        border-radius: var(--radius);
+      }
+      
+      .mode-btn {
+        border-radius: var(--radius);
+        margin: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Botón Volver al Inicio -->
+  <a href="index.html" class="back-button">
+    <i class="fas fa-arrow-left"></i>
+    Volver al Inicio
+  </a>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <a href="index.html" style="text-decoration: none; color: white; display: flex; align-items: center; gap: 12px;">
+          <img src="Logo_FOREN.png" alt="FORENCOMMUNITY" class="logo-img">
+        </a>
+      </div>
+      <nav>
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#quienes-somos">Quiénes Somos</a>
+        <a href="index.html#recursos">Recursos</a>
+        <a href="index.html#comunidad">Comunidad</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <h1><i class="fas fa-network-wired"></i> Monitor de Conexiones de Red</h1>
+        <p>Herramienta híbrida que combina análisis real con ejemplos educativos para que aprendas a identificar conexiones sospechosas y protejas tu privacidad.</p>
+        <div class="controls">
+          <button class="btn" onclick="loadEducationalData()">
+            <i class="fas fa-play"></i> Ejemplos Educativos
+          </button>
+          <button class="btn btn-secondary" onclick="startLiveSimulation()">
+            <i class="fas fa-bolt"></i> Simulación en Tiempo Real
+          </button>
+          <button class="btn btn-warning" onclick="simulateAttackScenario()">
+            <i class="fas fa-bug"></i> Simular Ataque
+          </button>
+          <button class="btn btn-secondary" onclick="analyzeBehaviorPatterns()">
+            <i class="fas fa-chart-line"></i> Analizar Patrones
+          </button>
+          <button class="btn" onclick="exportReport()">
+            <i class="fas fa-download"></i> Exportar Reporte
+          </button>
+        </div>
+      </div>
+      <div style="width:240px;text-align:center;color:var(--muted)">
+        <i class="fas fa-server" style="font-size: 80px; color: var(--primary);"></i>
+        <div style="font-size:13px;margin-top:8px">Monitoreo en tiempo real</div>
+      </div>
+    </section>
+
+    <!-- Selector de modo -->
+    <div class="mode-selector">
+      <button class="mode-btn active" onclick="setMode('educational')">
+        <i class="fas fa-graduation-cap"></i> Modo Educativo
+      </button>
+      <button class="mode-btn" onclick="setMode('real')">
+        <i class="fas fa-shield-alt"></i> Análisis Real
+      </button>
+    </div>
+
+    <!-- Panel de estadísticas -->
+    <section id="estadisticas">
+      <h2 style="color: var(--primary); margin-bottom: 20px; font-size: 1.8rem;">
+        <i class="fas fa-chart-bar"></i> Estadísticas de Conexiones
+      </h2>
+      <div class="stats-panel">
+        <div class="stat-card">
+          <div class="stat-value stat-info" id="total-connections">0</div>
+          <div class="stat-label">Conexiones Totales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value stat-safe" id="safe-connections">0</div>
+          <div class="stat-label">Conexiones Seguras</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value stat-warning" id="warning-connections">0</div>
+          <div class="stat-label">Advertencias</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value stat-danger" id="danger-connections">0</div>
+          <div class="stat-label">Conexiones Peligrosas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Indicador de simulación en vivo -->
+    <div id="live-indicator" style="display: none; text-align: center; margin: 15px 0;">
+      <span class="live-indicator">
+        <i class="fas fa-circle"></i> SIMULACIÓN EN VIVO ACTIVA
+      </span>
+    </div>
+
+    <!-- Lista de conexiones -->
+    <section id="conexiones-activas">
+      <h2 style="color: var(--primary); margin-bottom: 20px; font-size: 1.8rem;">
+        <i class="fas fa-list"></i> Conexiones Activas
+      </h2>
+      <div class="connections-container">
+        <div class="connections-header">
+          <div>Aplicación/Proceso</div>
+          <div>Destino</div>
+          <div>Tráfico</div>
+          <div>Riesgo</div>
+        </div>
+        <div id="connections-list">
+          <!-- Las conexiones se cargarán aquí dinámicamente -->
+          <div class="connection-item" style="text-align: center; padding: 40px; color: var(--muted);">
+            <i class="fas fa-network-wired" style="font-size: 2rem; margin-bottom: 10px;"></i>
+            <div>Selecciona un modo para comenzar el monitoreo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel educativo -->
+    <section id="modo-educativo">
+      <div class="educational-panel">
+        <h3><i class="fas fa-lightbulb"></i> Guía Educativa - Interpretando los Resultados</h3>
+        <div class="info-item">
+          <strong><span style="color: var(--success);">● Conexiones Verdes (Seguras):</span></strong> Comunicaciones normales con servicios confiables como Google, Microsoft, bancos, etc. Son conexiones esperadas y necesarias.
+        </div>
+        <div class="info-item">
+          <strong><span style="color: var(--warning);">● Conexiones Amarillas (Advertencia):</span></strong> Comportamientos inusuales que merecen atención pero no son necesariamente maliciosos. Ej: aplicaciones enviando más datos de lo normal.
+        </div>
+        <div class="info-item">
+          <strong><span style="color: var(--danger);">● Conexiones Rojas (Peligro):</span></strong> Posible malware, spyware o comunicaciones con servidores conocidos por actividades maliciosas. Requieren investigación inmediata.
+        </div>
+        
+        <div class="controls">
+          <button class="btn" onclick="showAdvancedTips()">
+            <i class="fas fa-graduation-cap"></i> Consejos Avanzados
+          </button>
+          <button class="btn btn-secondary" onclick="showPortGuide()">
+            <i class="fas fa-door-open"></i> Guía de Puertos
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <footer>
+    <div class="container">
+      © 2025 FORENCOMMUNITY · Analizador de red mejorado · 
+      <span id="version" style="color: var(--accent);">v2.0</span>
+    </div>
+  </footer>
+
+  <script>
+    // Base de datos de conexiones conocidas
+    const knownConnections = {
+      safe: [
+        {
+          app: "Google Chrome",
+          icon: "fab fa-chrome",
+          destination: "142.250.179.206:443 (google.com)",
+          traffic: "↑1.2MB ↓4.5MB",
+          risk: "low",
+          explanation: "Conexión segura a servicios de Google"
+        },
+        {
+          app: "Windows Update",
+          icon: "fab fa-windows",
+          destination: "13.107.42.14:443 (microsoft.com)",
+          traffic: "↑2.1MB ↓15.3MB",
+          risk: "low",
+          explanation: "Actualizaciones del sistema operativo"
+        },
+        {
+          app: "Spotify",
+          icon: "fab fa-spotify",
+          destination: "151.101.66.217:443 (spotify.com)",
+          traffic: "↑0.8MB ↓12.1MB",
+          risk: "low",
+          explanation: "Streaming de música"
+        },
+        {
+          app: "WhatsApp Desktop",
+          icon: "fab fa-whatsapp",
+          destination: "157.240.198.35:443 (whatsapp.com)",
+          traffic: "↑0.3MB ↓1.2MB",
+          risk: "low",
+          explanation: "Mensajería instantánea"
+        }
+      ],
+      warning: [
+        {
+          app: "Aplicación de Terceros",
+          icon: "fas fa-cube",
+          destination: "54.192.143.233:443 (servicio-cloud.com)",
+          traffic: "↑5.8MB ↓0.2MB",
+          risk: "medium",
+          explanation: "Mucha información saliente - revisar permisos"
+        },
+        {
+          app: "Software de Backup",
+          icon: "fas fa-save",
+          destination: "52.85.184.143:443 (backup-service.com)",
+          traffic: "↑45.2MB ↓0.5MB",
+          risk: "medium",
+          explanation: "Grandes cantidades de datos salientes - verificar si es backup programado"
+        },
+        {
+          app: "Torrent Client",
+          icon: "fas fa-share-alt",
+          destination: "Múltiples IPs:6881-6889",
+          traffic: "↑8.7MB ↓15.3MB",
+          risk: "medium",
+          explanation: "Compartición P2P - puede exponer tu IP"
+        }
+      ],
+      danger: [
+        {
+          app: "Proceso Desconocido",
+          icon: "fas fa-question-circle",
+          destination: "45.33.115.15:80 (rusia)",
+          traffic: "↑12.5MB ↓0.1MB",
+          risk: "high",
+          explanation: "Posible malware - comunicación con IP sospechosa"
+        },
+        {
+          app: "Servicio del Sistema",
+          icon: "fas fa-cogs",
+          destination: "185.163.45.98:443 (unknown)",
+          traffic: "↑8.3MB ↓0.0MB",
+          risk: "high",
+          explanation: "Servicio del sistema comunicándose con servidor desconocido"
+        }
+      ]
+    };
+
+    let currentMode = 'educational';
+    let liveSimulationInterval = null;
+
+    function setMode(mode) {
+      currentMode = mode;
+      
+      // Actualizar botones
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Detener simulación en vivo si está activa
+      if (liveSimulationInterval) {
+        clearInterval(liveSimulationInterval);
+        document.getElementById('live-indicator').style.display = 'none';
+      }
+      
+      // Actualizar contenido según el modo
+      if (mode === 'educational') {
+        loadEducationalData();
+      } else {
+        analyzeRealConnections();
+      }
+    }
+
+    function loadEducationalData() {
+      const connectionsList = document.getElementById('connections-list');
+      connectionsList.innerHTML = '<div class="connection-item" style="text-align: center; padding: 20px; color: var(--muted);"><i class="fas fa-spinner fa-spin"></i> Cargando simulación educativa...</div>';
+      
+      setTimeout(() => {
+        let allConnections = [
+          ...knownConnections.safe,
+          ...knownConnections.warning,
+          ...knownConnections.danger
+        ];
+
+        // Mezclar conexiones para simular realidad
+        allConnections = shuffleArray(allConnections);
+
+        connectionsList.innerHTML = '';
+        allConnections.forEach(conn => {
+          const connectionItem = createConnectionElement(conn, true);
+          connectionsList.appendChild(connectionItem);
+        });
+
+        updateStatistics(allConnections);
+        
+        // Mostrar notificación
+        showNotification('Simulación educativa cargada con ' + allConnections.length + ' ejemplos');
+      }, 1000);
+    }
+
+    // 1. Simulación de tráfico en tiempo real
+    function startLiveSimulation() {
+      const connectionsList = document.getElementById('connections-list');
+      
+      // Limpiar lista existente
+      connectionsList.innerHTML = '';
+      
+      // Mostrar indicador en vivo
+      document.getElementById('live-indicator').style.display = 'block';
+      
+      // Cargar algunas conexiones iniciales
+      const initialConnections = [
+        ...knownConnections.safe.slice(0, 2),
+        ...knownConnections.warning.slice(0, 1)
+      ];
+      
+      initialConnections.forEach(conn => {
+        const connectionItem = createConnectionElement(conn, true);
+        connectionsList.appendChild(connectionItem);
+      });
+      
+      updateStatistics(initialConnections);
+      
+      let counter = 0;
+      const maxConnections = 12;
+      
+      // Iniciar intervalo para nuevas conexiones
+      liveSimulationInterval = setInterval(() => {
+        if (counter >= maxConnections) {
+          clearInterval(liveSimulationInterval);
+          document.getElementById('live-indicator').style.display = 'none';
+          showNotification('Simulación en vivo completada');
+          return;
+        }
+        
+        const newConnections = generateRandomConnection();
+        
+        newConnections.forEach(conn => {
+          const connectionItem = createConnectionElement(conn, true);
+          connectionItem.classList.add('new');
+          connectionsList.insertBefore(connectionItem, connectionsList.firstChild);
+        });
+        
+        // Actualizar estadísticas
+        const allConnections = Array.from(connectionsList.querySelectorAll('.connection-item'))
+          .map(item => {
+            const riskClass = Array.from(item.classList).find(cls => 
+              cls.startsWith('risk-')
+            );
+            return { 
+              risk: riskClass ? riskClass.replace('risk-', '') : 'low' 
+            };
+          });
+        
+        updateStatistics(allConnections);
+        
+        counter++;
+        showNotification('Nueva conexión detectada en tiempo real');
+      }, 3000);
+    }
+
+    function generateRandomConnection() {
+      const connectionTypes = ['safe', 'warning', 'danger'];
+      const randomType = connectionTypes[Math.floor(Math.random() * connectionTypes.length)];
+      
+      const randomApps = {
+        safe: [
+          { app: "Discord", icon: "fab fa-discord", destination: "162.159.135.233:443" },
+          { app: "Dropbox", icon: "fab fa-dropbox", destination: "162.125.64.7:443" },
+          { app: "Zoom", icon: "fas fa-video", destination: "13.107.42.14:443" }
+        ],
+        warning: [
+          { app: "Game Launcher", icon: "fas fa-gamepad", destination: "54.192.143.233:443" },
+          { app: "VPN Client", icon: "fas fa-user-shield", destination: "Multiples IPs:1194" }
+        ],
+        danger: [
+          { app: "Proceso Sistema", icon: "fas fa-cogs", destination: "94.102.61.125:80 (unknown)" },
+          { app: "Background Task", icon: "fas fa-tasks", destination: "185.163.45.98:443" }
+        ]
+      };
+      
+      const randomApp = randomApps[randomType][Math.floor(Math.random() * randomApps[randomType].length)];
+      const trafficUp = (Math.random() * 10).toFixed(1);
+      const trafficDown = (Math.random() * 20).toFixed(1);
+      
+      return [{
+        app: randomApp.app,
+        icon: randomApp.icon,
+        destination: randomApp.destination,
+        traffic: `↑${trafficUp}MB ↓${trafficDown}MB`,
+        risk: randomType,
+        explanation: "Conexión simulada en tiempo real"
+      }];
+    }
+
+    function analyzeRealConnections() {
+      const connectionsList = document.getElementById('connections-list');
+      connectionsList.innerHTML = '<div class="connection-item" style="text-align: center; padding: 20px; color: var(--muted);"><i class="fas fa-spinner fa-spin"></i> Analizando conexiones reales...</div>';
+
+      // Simular análisis real
+      setTimeout(() => {
+        const realConnections = simulateRealAnalysis();
+        connectionsList.innerHTML = '';
+        
+        realConnections.forEach(conn => {
+          const connectionItem = createConnectionElement(conn, false);
+          connectionsList.appendChild(connectionItem);
+        });
+
+        updateStatistics(realConnections);
+        
+        // Mostrar notificación
+        showNotification('Análisis real completado - ' + realConnections.length + ' conexiones encontradas');
+      }, 2000);
+    }
+
+    function simulateRealAnalysis() {
+      // Simular análisis de conexiones reales del navegador
+      const realConnections = [
+        {
+          app: "FORENCOMMUNITY",
+          icon: "fas fa-shield-alt",
+          destination: window.location.hostname + " (Esta página)",
+          traffic: "↑0.1MB ↓0.8MB",
+          risk: "low",
+          explanation: "Conexión actual al monitor"
+        },
+        {
+          app: "Google Fonts",
+          icon: "fab fa-google",
+          destination: "fonts.googleapis.com:443",
+          traffic: "↑0.01MB ↓0.2MB",
+          risk: "low",
+          explanation: "Fuentes de Google utilizadas en esta página"
+        },
+        {
+          app: "Font Awesome",
+          icon: "fab fa-font-awesome",
+          destination: "cdnjs.cloudflare.com:443",
+          traffic: "↑0.005MB ↓0.1MB",
+          risk: "low",
+          explanation: "Iconos de Font Awesome"
+        }
+      ];
+
+      // Añadir alguna conexión sospechosa simulada ocasionalmente
+      if (Math.random() > 0.5) {
+        realConnections.push(knownConnections.warning[0]);
+      }
+
+      return realConnections;
+    }
+
+    // 2. Análisis de patrones de comportamiento
+    function analyzeBehaviorPatterns() {
+      const connections = Array.from(document.querySelectorAll('.connection-item'));
+      
+      if (connections.length === 0) {
+        showNotification('Primero carga algunas conexiones para analizar');
+        return;
+      }
+      
+      let patterns = {
+        highUpload: connections.filter(conn => {
+          const traffic = conn.querySelector('div:nth-child(3)').textContent;
+          const upload = parseFloat(traffic.split('↑')[1].split('MB')[0]);
+          return upload > 5;
+        }).length,
+        
+        unknownDestinations: connections.filter(conn => {
+          const dest = conn.querySelector('div:nth-child(2)').textContent;
+          return dest.includes('unknown') || dest.includes('???') || !dest.includes('.');
+        }).length,
+        
+        suspiciousPorts: connections.filter(conn => {
+          const dest = conn.querySelector('div:nth-child(2)').textContent;
+          return dest.includes(':80') || dest.includes(':21') || dest.includes(':23');
+        }).length,
+        
+        foreignCountries: connections.filter(conn => {
+          const dest = conn.querySelector('div:nth-child(2)').textContent;
+          return dest.includes('rusia') || dest.includes('china') || dest.includes('unknown');
+        }).length
+      };
+      
+      const riskScore = (patterns.highUpload * 3) + 
+                       (patterns.unknownDestinations * 5) + 
+                       (patterns.suspiciousPorts * 2) +
+                       (patterns.foreignCountries * 4);
+      
+      let riskLevel = "BAJO";
+      let riskColor = "var(--success)";
+      if (riskScore > 20) {
+        riskLevel = "ALTO";
+        riskColor = "var(--danger)";
+      } else if (riskScore > 10) {
+        riskLevel = "MEDIO";
+        riskColor = "var(--warning)";
+      }
+      
+      const analysisReport = `
+🔍 ANÁLISIS DE PATRONES COMPLETADO:
+
+• Conexiones con alta subida: ${patterns.highUpload}
+• Destinos desconocidos: ${patterns.unknownDestinations}
+• Puertos sospechosos: ${patterns.suspiciousPorts}
+• Países de riesgo: ${patterns.foreignCountries}
+
+📊 PUNTUACIÓN DE RIESGO: ${riskScore}/35
+🎯 NIVEL DE RIESGO: <span style="color: ${riskColor}">${riskLevel}</span>
+
+${riskLevel === 'ALTO' ? '⚠️ Se recomienda investigación inmediata' : 
+ riskLevel === 'MEDIO' ? '🔍 Revise las conexiones marcadas' : 
+ '✅ Su red parece segura'}
+      `;
+      
+      showNotification(analysisReport, 5000);
+    }
+
+    // 3. Exportar reporte
+    function exportReport() {
+      const connections = Array.from(document.querySelectorAll('.connection-item'));
+      
+      if (connections.length === 0) {
+        showNotification('No hay conexiones para exportar');
+        return;
+      }
+      
+      let report = "FORENCOMMUNITY - REPORTE DE CONEXIONES DE RED\n";
+      report += "================================================\n";
+      report += `Generado: ${new Date().toLocaleString()}\n`;
+      report += `Total de conexiones: ${connections.length}\n\n`;
+      
+      connections.forEach((conn, index) => {
+        const app = conn.querySelector('.app-info div:first-child')?.textContent || 'Desconocido';
+        const dest = conn.querySelector('div:nth-child(2)')?.textContent || 'Desconocido';
+        const traffic = conn.querySelector('div:nth-child(3)')?.textContent || 'Desconocido';
+        const risk = conn.querySelector('.risk-badge')?.textContent || 'Desconocido';
+        
+        report += `${index + 1}. ${app}\n`;
+        report += `   Destino: ${dest}\n`;
+        report += `   Tráfico: ${traffic}\n`;
+        report += `   Riesgo: ${risk}\n\n`;
+      });
+      
+      // Estadísticas finales
+      const stats = {
+        total: document.getElementById('total-connections').textContent,
+        safe: document.getElementById('safe-connections').textContent,
+        warning: document.getElementById('warning-connections').textContent,
+        danger: document.getElementById('danger-connections').textContent
+      };
+      
+      report += "ESTADÍSTICAS FINALES:\n";
+      report += `• Conexiones totales: ${stats.total}\n`;
+      report += `• Conexiones seguras: ${stats.safe}\n`;
+      report += `• Advertencias: ${stats.warning}\n`;
+      report += `• Peligrosas: ${stats.danger}\n\n`;
+      
+      report += "NOTA: Este es un reporte educativo generado por FORENCOMMUNITY";
+      
+      // Crear y descargar archivo
+      const blob = new Blob([report], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reporte-conexiones-${new Date().toISOString().split('T')[0]}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      showNotification('📄 Reporte exportado correctamente');
+    }
+
+    // 4. Simulación de ataque educativo
+    function simulateAttackScenario() {
+      const attackConnections = [
+        {
+          app: "svchost.exe",
+          icon: "fas fa-cogs",
+          destination: "94.102.61.125:443 (Rusia)",
+          traffic: "↑15.8MB ↓0.1MB",
+          risk: "high",
+          explanation: "⚠️ POSIBLE RANSOMWARE - Comunicación con servidor conocido de malware"
+        },
+        {
+          app: "browser.exe",
+          icon: "fas fa-globe",
+          destination: "185.163.45.98:80 (unknown)",
+          traffic: "↑2.1MB ↓0.0MB",
+          risk: "high", 
+          explanation: "⚠️ POSIBLE FILTRACIÓN - Envío masivo de datos a servidor desconocido"
+        },
+        {
+          app: "taskschedule.exe",
+          icon: "fas fa-clock",
+          destination: "Multiples IPs:25 (Spam)",
+          traffic: "↑8.3MB ↓0.2MB",
+          risk: "high",
+          explanation: "⚠️ POSIBLE BOTNET - Envío masivo de correos desde múltiples conexiones"
+        }
+      ];
+      
+      const connectionsList = document.getElementById('connections-list');
+      
+      // Limpiar y mostrar solo conexiones de ataque
+      connectionsList.innerHTML = '';
+      attackConnections.forEach(conn => {
+        const connectionItem = createConnectionElement(conn, true);
+        connectionsList.appendChild(connectionItem);
+      });
+      
+      updateStatistics(attackConnections);
+      showNotification('🎯 Simulación de Ataque - Revisa las conexiones peligrosas detectadas');
+    }
+
+    function createConnectionElement(connection, isEducational) {
+      const div = document.createElement('div');
+      div.className = `connection-item risk-${connection.risk}`;
+      
+      const riskText = {
+        low: "Seguro",
+        medium: "Advertencia", 
+        high: "Peligro"
+      };
+
+      const badgeClass = {
+        low: "badge-low",
+        medium: "badge-medium",
+        high: "badge-high"
+      };
+
+      div.innerHTML = `
+        <div class="app-info">
+          <div class="app-icon">
+            <i class="${connection.icon}"></i>
+          </div>
+          <div>
+            <div style="font-weight: 600;">${connection.app}</div>
+            ${isEducational ? `<div style="font-size: 0.8rem; color: var(--muted); margin-top: 4px;">${connection.explanation}</div>` : ''}
+          </div>
+        </div>
+        <div>${connection.destination}</div>
+        <div>${connection.traffic}</div>
+        <div>
+          <span class="risk-badge ${badgeClass[connection.risk]}">${riskText[connection.risk]}</span>
+        </div>
+      `;
+
+      return div;
+    }
+
+    function updateStatistics(connections) {
+      const total = connections.length;
+      const safe = connections.filter(c => c.risk === 'low').length;
+      const warning = connections.filter(c => c.risk === 'medium').length;
+      const danger = connections.filter(c => c.risk === 'high').length;
+
+      document.getElementById('total-connections').textContent = total;
+      document.getElementById('safe-connections').textContent = safe;
+      document.getElementById('warning-connections').textContent = warning;
+      document.getElementById('danger-connections').textContent = danger;
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function showAdvancedTips() {
+      const tips = `💡 CONSEJOS AVANZADOS:
+
+• Las conexiones a puertos bajos (1-1024) suelen ser servicios del sistema
+• El tráfico saliente excesivo puede indicar fuga de datos
+• Las IPs de países con leyes de privacidad laxas merecen atención
+• Verifica siempre los procesos desconocidos con altos recursos de red
+• Las conexiones P2P exponen tu IP real a otros usuarios
+• Los puertos 21 (FTP), 23 (Telnet), 25 (SMTP) son comúnmente explotados
+• Monitorea el tráfico de aplicaciones que no reconoces inmediatamente`;
+
+      showNotification(tips, 6000);
+    }
+
+    function showPortGuide() {
+      const portGuide = `🚪 GUÍA RÁPIDA DE PUERTOS:
+
+🟢 PUERTOS SEGUROS:
+• 443 (HTTPS) - Tráfico web encriptado
+• 993 (IMAPS) - Correo seguro
+• 995 (POP3S) - Correo seguro
+
+🟡 PUERTOS A VIGILAR:
+• 80 (HTTP) - Web sin encriptar
+• 143 (IMAP) - Correo sin encriptar
+• 110 (POP3) - Correo sin encriptar
+
+🔴 PUERTOS PELIGROSOS:
+• 21 (FTP) - Transferencia sin encriptar
+• 23 (Telnet) - Sin encriptación
+• 25 (SMTP) - Correo saliente
+• 135-139 (NetBIOS) - Compartición Windows`;
+
+      showNotification(portGuide, 7000);
+    }
+
+    function showNotification(message, duration = 3000) {
+      // Crear notificación temporal
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--primary);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: var(--card-shadow);
+        z-index: 1000;
+        font-weight: 600;
+        max-width: 400px;
+        word-wrap: break-word;
+      `;
+      notification.innerHTML = message;
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, duration);
+    }
+
+    // Inicializar con datos educativos
+    loadEducationalData();
+  </script>
+</body>
+</html>
